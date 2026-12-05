@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fb; color: #222; }
+nav { background: #1f3864; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+nav a { color: #fff; margin-left: 14px; text-decoration: none; }
+.container { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); margin-bottom: 16px; }
+h1, h2 { margin-top: 0; color: #1f3864; }
+label { display: block; margin: 12px 0 4px; font-weight: bold; }
+input { width: 100%; padding: 9px; border: 1px solid #bbb; border-radius: 5px; }
+button, .btn { background: #1f3864; color: #fff; border: 0; padding: 9px 16px; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 14px; }
+button.danger { background: #b3261e; margin-top: 0; padding: 5px 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px; border-bottom: 1px solid #e3e3e3; }
+th { background: #eef1f8; }
+.flash { padding: 10px 14px; border-radius: 5px; margin-bottom: 12px; }
+.flash.error { background: #fde7e5; color: #8a1c15; }
+.flash.success { background: #e2f4e5; color: #1d5e2a; }
+.pass { color: #1d7a34; font-weight: bold; }
+.fail { color: #b3261e; font-weight: bold; }
+.row { display: flex; gap: 12px; } .row > div { flex: 1; }

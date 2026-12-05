@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ student.name }} ({{ student.roll_no }})</h2>
+  {% set admin_view = True %}
+  {% include "_result_table.html" %}
+</div>
+<div class="card">
+  <h2>Add / Update Result</h2>
+  <form method="post">
+    <div class="row">
+      <div><label>Subject</label><input name="subject" required></div>
+      <div><label>Marks (0-100)</label><input type="number" name="marks" min="0" max="100" required></div>
+    </div>
+    <button type="submit">Save Result</button>
+  </form>
+  <form method="post" action="{{ url_for('delete_student', student_id=student.id) }}" onsubmit="return confirm('Delete this student and all results?');">
+    <button class="danger" style="margin-top:16px">Delete Student</button>
+  </form>
+</div>
+{% endblock %}

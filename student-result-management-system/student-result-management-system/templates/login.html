@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ title }}</h2>
+  <form method="post">
+    {% if admin %}
+      <label>Username</label><input name="username" required>
+    {% else %}
+      <label>Roll Number</label><input name="roll_no" required>
+    {% endif %}
+    <label>Password</label><input type="password" name="password" required>
+    <button type="submit">Login</button>
+  </form>
+  <p>{% if admin %}<a href="{{ url_for('student_login') }}">Student login</a>{% else %}<a href="{{ url_for('admin_login') }}">Admin login</a>{% endif %}</p>
+</div>
+{% endblock %}

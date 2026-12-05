@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Students</h2>
+  <table>
+    <tr><th>Roll No</th><th>Name</th><th>Branch</th><th>Subjects</th><th>Total</th><th></th></tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.roll_no }}</td><td>{{ s.name }}</td><td>{{ s.branch }}</td>
+      <td>{{ s.subjects }}</td><td>{{ s.total }}</td>
+      <td><a href="{{ url_for('student_detail', student_id=s.id) }}">Manage results</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No students yet. Click "Add Student".</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

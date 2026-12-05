@@ -1,0 +1,20 @@
+<table>
+  <tr><th>Subject</th><th>Marks (out of 100)</th><th>Status</th>{% if admin_view %}<th></th>{% endif %}</tr>
+  {% for r in results %}
+  <tr>
+    <td>{{ r.subject }}</td><td>{{ r.marks }}</td>
+    <td class="{{ 'pass' if r.marks >= pass_mark else 'fail' }}">{{ 'Pass' if r.marks >= pass_mark else 'Fail' }}</td>
+    {% if admin_view %}
+    <td><form method="post" action="{{ url_for('delete_result', result_id=r.id) }}"><button class="danger">Delete</button></form></td>
+    {% endif %}
+  </tr>
+  {% else %}
+  <tr><td colspan="4">No results added yet.</td></tr>
+  {% endfor %}
+</table>
+{% if results %}
+<p><strong>Total:</strong> {{ summary.total }} / {{ summary.max }} &nbsp;
+   <strong>Percentage:</strong> {{ summary.percent }}% &nbsp;
+   <strong>Grade:</strong> {{ summary.grade }} &nbsp;
+   <strong class="{{ 'pass' if summary.passed else 'fail' }}">{{ 'PASS' if summary.passed else 'FAIL' }}</strong></p>
+{% endif %}
